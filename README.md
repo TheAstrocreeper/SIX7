@@ -51,12 +51,13 @@ SIX7 is available on the Chrome Web Store:
 
 ## Current status
 
-### Current Chrome Web Store version: v2.0.2
+### Current Chrome Web Store version: v2.0.6
 
-Version 2 introduces a rebuilt peer-to-peer connection system, a redesigned interface, stronger room handling, file-transfer cleanup, customizable accent colors, and improved recovery when a session fails to start.
+Six7 now includes a rebuilt peer-to-peer connection system, a redesigned interface, direct file sharing, typing indicators, stronger block and unblock handling, customizable accent colors, cleaner teardown, and more reliable recovery across refreshes, tab closes, browser closes, room changes, and YouTube layout changes.
 
-Current development is focused on long-session connection reliability, clean pipe recovery, accurate room state, and removing the remaining edge cases exposed by real-world testing.
+Recent work has focused on making the connection lifecycle deterministic: preserving healthy chats through refresh, removing peers cleanly when they leave, rebuilding SYS connections without stale state, and preventing false disconnects when YouTube moves live chat between side-panel and under-video layouts.
 
+Current development is focused on long-session reliability, reducing remaining transport churn, refining room and chat presentation, and closing edge cases exposed by real-world multi-peer testing.
 ## Notes
 
 SIX7 is an independent project and is not affiliated with YouTube, Google, or Chrome.
