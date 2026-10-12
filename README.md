@@ -71,5 +71,6 @@ For issues, feedback, or bug reports, use the repository Issues tab or contact:
 [theastrocreeper@protonmail.com](mailto:theastrocreeper@protonmail.com)
 
 
+> **Note:** The underlying transport and architectural patterns from this project have been completely refactored, decoupled, and evolved into a transport-agnostic, secure peer-to-peer framework. Check out [Phantom-SDK](https://github.com/TheAstrocreeper/Phantom-SDK).
 
 
