@@ -74,3 +74,4 @@ For issues, feedback, or bug reports, use the repository Issues tab or contact:
 > **Note:** The underlying transport and architectural patterns from this project have been completely refactored, decoupled, and evolved into a transport-agnostic, secure peer-to-peer framework. Check out [Phantom-SDK](https://github.com/TheAstrocreeper/Phantom-SDK).
 
 
+[![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/theastrocreeper)
