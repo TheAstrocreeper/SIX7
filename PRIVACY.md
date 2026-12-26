@@ -1,108 +1,121 @@
 # SIX7 Privacy Policy
 
-Last updated: June 7, 2026
+Last updated: December 26, 2026
 
-Six7 is a Chrome extension that adds temporary private messaging and peer-to-peer file sharing between Six7 users on the same YouTube watch page.
+Six7 is a Chrome extension that adds temporary private messaging and peer-to-peer file sharing to YouTube watch pages, along with an optional public Global Lobby and watch invitations.
 
 This policy explains what data Six7 handles, how that data is used, how it is stored, how it is transmitted, and when it is shared.
 
 ## Data Six7 handles
 
-Six7 handles only the data needed to provide its private messaging and peer-to-peer file sharing features.
+Six7 handles data needed to provide its communication and file sharing features.
 
 Six7 may handle:
 
 * The current YouTube watch page or video identifier, used to group Six7 users into a temporary room.
-* The user’s visible YouTube @handle or display name, used as the user’s in-room Six7 identity.
-* The user’s visible YouTube avatar, used only for in-room display.
+* The user's visible YouTube @handle and display name, used as the user's Six7 identity, and visible avatar, used for in-room display. Users review and confirm their detected identity before using Six7.
 * Local Six7 settings, block list, room state, session state, and connection state.
-* Private messages sent between Six7 users who choose to chat.
-* File transfer data sent between Six7 users who choose to share files.
-* Temporary peer discovery, presence, rendezvous, and signaling data used to help Six7 users connect.
+* Private messages and file transfer data exchanged between consenting peers, including file names, sizes, types and transfer status.
+* Temporary peer discovery, presence, rendezvous and signaling data used to help Six7 users connect.
+* When the user joins the optional Global Lobby, public messages, temporary Nostr public keys, signed events, timestamps, presence information and watch invitation availability.
+* When the user sends or receives a watch invitation, the sender's handle, selected YouTube video URL and information needed to address and deliver the invitation.
 
-Six7 does not collect real names, email addresses, phone numbers, home addresses, payment information, government identifiers, passwords, authentication credentials, precise location, health information, or financial information.
+Six7 does not require users to provide real names, email addresses, phone numbers, home addresses, payment information, government identifiers, passwords, authentication credentials, precise location, health information or financial information. Users may voluntarily include personal information in messages, display names or shared files. Network services and connected peers may receive IP addresses and other technical connection information as part of normal network operations.
 
 ## How Six7 uses data
 
-Six7 uses handled data only to provide its user-facing features:
+Six7 uses handled data to provide its user-facing features:
 
-* Detecting eligible YouTube watch pages.
-* Showing the Six7 in-page overlay.
+* Detecting eligible YouTube watch pages and showing the Six7 in-page overlay.
 * Grouping Six7 users into temporary room-based sessions.
-* Displaying visible YouTube @handles, display names, and avatars inside the Six7 interface.
-* Discovering compatible Six7 peers in the same temporary room.
-* Establishing peer-to-peer connections.
-* Sending private messages between connected peers.
-* Sending user-approved peer-to-peer file transfers.
-* Maintaining local settings, block lists, and temporary room/session state.
+* Displaying users' visible YouTube identities.
+* Discovering peers and establishing peer-to-peer connections.
+* Sending private messages and user-approved file transfers.
+* Providing the optional public Global Lobby, displaying its approximate online count and enabling public conversation.
+* Sending and receiving user-controlled watch invitations.
+* Maintaining local settings, block lists and temporary room/session state, including continuity across a page refresh.
 
-Six7 does not use user data for advertising, analytics, tracking, profiling, credit, lending, eligibility decisions, resale, or unrelated purposes.
+Six7 does not use user data for advertising, analytics, tracking, profiling, credit, lending, eligibility decisions, resale or unrelated purposes.
 
-## Message and file handling
+## Private message and file handling
 
-Six7 private messages are sent peer-to-peer between connected users when a peer-to-peer connection is available.
+Private messages and accepted file transfers are exchanged over encrypted WebRTC peer connections. Six7 does not operate a private message or file storage server, upload shared files to a Six7 storage server, or maintain a server-side private conversation archive.
 
-Six7 file transfers are sent peer-to-peer between users when a user chooses to send a file and the receiving user accepts it.
+Private conversation history is kept temporarily in the browser tab's local session so that it can survive a refresh of the same video page. This is local session storage, not server storage or a permanent chat archive. Temporary file transfer presentation information may also be restored; the refresh snapshot does not contain the transferred file contents.
 
-Six7 does not operate a message storage server.
+Files a user chooses to save remain on their device. Recipients can also independently save or copy messages and files they receive.
 
-Six7 does not store private message history on a Six7 server.
+## Global Lobby (public)
 
-Six7 does not upload files to a Six7 server.
+The Global Lobby is optional. Six7 does not join the lobby or connect to its Nostr relays merely because a supported YouTube page is opened. The user chooses to enter the lobby.
 
-Six7 does not store shared files on a Six7 server.
+Unlike a private Six7 conversation, lobby messages are public. They are sent through independent Nostr relays as signed, publicly readable events. A message includes the sender's displayed handle, message text, timestamp and temporary Nostr public key. Six7 also publishes temporary presence and watch invitation availability information to provide an approximate online count and indicate invitation availability.
+
+Six7 creates a temporary Nostr identity for the lobby session; no separate Nostr account is required.
+
+The relays used in Six7 2.0.18 are:
+
+* relay.damus.io
+* nostr.mom
+* relay.snort.social
+* relay.primal.net
+
+These are independent third-party services. They may receive IP addresses and other connection information, log activity, and retain public events according to their own policies and practices. Other Nostr clients and participants may read, copy or retain public events. Six7 does not operate or control these relays and cannot guarantee deletion or a particular retention period.
+
+Six7 does not maintain its own permanent lobby message archive. Leaving the lobby ends the local lobby session but does not erase copies retained by third parties.
+
+Do not post confidential or sensitive information in the public lobby.
+
+## Watch invitations
+
+A watch invitation shares a YouTube video link with a selected lobby participant. It does not automatically establish a private chat or join the recipient to a video.
+
+Receiving watch invitations is optional and controlled by the Watch invites toggle. Invitation contents, including the sender's handle and selected video URL, are encrypted for the intended recipient using Nostr NIP-44 encryption. The invitation is delivered through Nostr relays, which can see delivery-related metadata, such as public keys and timestamps, and may retain encrypted events.
+
+Invitations expire in the application after a short period. Expiration does not guarantee deletion from third-party relays. Recipients choose whether to open the shared video.
 
 ## Storage and retention
 
-Six7 stores local settings and session-related data in the user’s browser using Chrome extension storage or local browser storage.
+Six7 uses Chrome extension storage and browser-local storage for identity preferences, settings, block lists and the state needed to operate.
 
-Local data may include settings, block list entries, room/session state, and connection state needed for the extension to work.
+Persistent preferences may remain until the relevant local data is cleared. Private conversation and relationship data used for refresh recovery is temporary and scoped to the browser tab's session. Browser session retention or recovery behavior may vary.
 
-Local Six7 data remains in the user’s browser until the user resets their Six7 identity, clears extension/browser storage, resets the browser profile, or removes the extension.
-
-Six7 does not maintain a server-side database of users, messages, files, or chat history.
-
-Temporary discovery/session data is used only as needed to provide presence, rendezvous, signaling, and connection setup.
+Six7 does not maintain a server-side database of private messages, shared files or private chat history. Temporary discovery and signaling information is used to provide presence, rendezvous and connection setup. Public lobby events and encrypted watch invitation events may be retained by independent Nostr relays as described above.
 
 ## Transmission
 
-Peer discovery, presence, rendezvous, and signaling may use Six7 network services, currently hosted through Cloudflare, to announce that a Six7 user is present in a temporary room and to help peers connect.
+Peer discovery, presence, rendezvous and signaling use Six7 network services currently hosted through Cloudflare to help users discover and connect to one another. These services are not used to store private message or file contents.
 
-Six7 network services are used for peer discovery, presence, rendezvous, signaling, and connection setup.
+Private messages and file transfers use browser-provided encrypted WebRTC connections. Establishing these connections can expose network and connection information to connected peers and supporting network services.
 
-Six7 network services are not used to store private message contents or file contents.
-
-Private messages and file transfers are exchanged directly between connected peers when a peer-to-peer connection is available.
-
-Network requests use HTTPS where applicable. Peer-to-peer connections use browser-provided WebRTC security where applicable.
+Public lobby events and encrypted watch invitations use secure WebSocket connections to independent Nostr relays. Public lobby messages are not encrypted against relay operators or other lobby readers.
 
 ## Sharing
 
-Six7 does not sell user data.
+Six7 does not sell user data, share it with advertisers, data brokers, analytics providers or marketing companies, or use third-party analytics.
 
-Six7 does not share user data with advertisers, data brokers, analytics providers, or marketing companies.
+Data is shared only as needed for the features described in this policy:
 
-Six7 does not use third-party analytics.
+* Limited presence, rendezvous and signaling information with Cloudflare-hosted Six7 network services.
+* Private messages and accepted files with the selected connected peer.
+* Public lobby events, presence information and encrypted watch invitation events with independent Nostr relays when the user participates in the optional lobby.
+* Watch invitation contents with the intended recipient.
 
-Six7 may share limited temporary presence, rendezvous, and signaling data with Cloudflare-hosted Six7 network services only as necessary to help peers discover each other and establish a connection.
-
-Six7 users who choose to send private messages or files share that content with the selected connected peer.
-
-Six7 may disclose data if required by law or if necessary to protect against abuse, fraud, security issues, or misuse of the extension.
+Six7 may disclose data if required by law or if necessary to protect against abuse, fraud, security issues or misuse of the extension.
 
 ## User control and deletion
 
-Users can stop Six7 from handling new data by closing the supported YouTube page, disabling Six7, or uninstalling Six7.
+Users can leave the public lobby, disable incoming watch invitations, close the supported YouTube page, disable Six7 or uninstall Six7 to stop the respective activities.
 
-Users can delete local Six7 data by resetting their Six7 identity, clearing extension/browser storage, resetting the browser profile, or uninstalling Six7.
+Users can reset their Six7 identity and clear relevant Chrome extension storage or YouTube site data to remove locally retained Six7 information. Closing the tab normally ends its temporary session. Resetting or uninstalling Six7 does not necessarily remove browser-restored session data, independently saved files or copies held by other participants or third-party relays.
 
-Because Six7 does not maintain a server-side database of users, messages, files, or chat history, there is no server-side Six7 message archive, file archive, or user account record to delete.
+Because Six7 does not maintain a server-side private chat or file archive, there is no such Six7 archive to delete. Six7 cannot delete public messages or invitation events retained by independent Nostr relays, or messages and files retained by other users.
 
 ## Limited Use
 
-Six7’s use of user data is limited to providing and improving the extension’s stated private messaging, temporary room presence, peer discovery, connection setup, and peer-to-peer file sharing functionality.
+Six7's use of user data is limited to providing and improving the extension's stated communication functionality: private messaging, temporary room presence, peer discovery, connection setup, peer-to-peer file sharing, the optional public Global Lobby and watch invitations.
 
-Six7 does not use user data for any purpose unrelated to its single purpose.
+Six7 does not use user data for purposes unrelated to its stated single purpose.
 
 ## Contact
 
