@@ -1,10 +1,13 @@
 # SIX7 Privacy Policy
 
-Last updated: December 26, 2026
+Last updated: December 26, 2026  
+Applies to SIX7 version 2.0.21
 
 Six7 is a Chrome extension that adds temporary private messaging and peer-to-peer file sharing to YouTube watch pages, along with an optional public Global Lobby and watch invitations.
 
 This policy explains what data Six7 handles, how that data is used, how it is stored, how it is transmitted, and when it is shared.
+
+**Privacy upfront:** Private messages and accepted files are exchanged through encrypted peer-to-peer connections. Six7 does not operate a private chat or file storage server. Private chat history is temporarily retained in the local browser tab session, and incoming files use temporary extension-local disk storage before being saved through Chrome. The optional Global Lobby is public: independent Nostr relays may retain public messages, presence information and encrypted watch invitation events. Users do not need a separate Six7 account; they confirm their detected YouTube identity.
 
 ## Data Six7 handles
 
@@ -15,7 +18,8 @@ Six7 may handle:
 * The current YouTube watch page or video identifier, used to group Six7 users into a temporary room.
 * The user's visible YouTube @handle and display name, used as the user's Six7 identity, and visible avatar, used for in-room display. Users review and confirm their detected identity before using Six7.
 * Local Six7 settings, block list, room state, session state, and connection state.
-* Private messages and file transfer data exchanged between consenting peers, including file names, sizes, types, transfer status and the browser download identifier for completed Six7 downloads.
+* Private message contents and file data exchanged between connected peers, including file names, sizes and types. The receiver chooses whether to accept a file.
+* Local file transfer status, temporary received file data and the Chrome download identifier for completed Six7 downloads. This download identifier is used locally to reveal the saved file; it is not sent to the other peer.
 * Temporary peer discovery, presence, rendezvous and signaling data used to help Six7 users connect.
 * When the user joins the optional Global Lobby, public messages, temporary Nostr public keys, signed events, timestamps, presence information and watch invitation availability.
 * When the user sends or receives a watch invitation, the sender's handle, selected YouTube video URL and information needed to address and deliver the invitation.
@@ -30,7 +34,7 @@ Six7 uses handled data to provide its user-facing features:
 * Grouping Six7 users into temporary room-based sessions.
 * Displaying users' visible YouTube identities.
 * Discovering peers and establishing peer-to-peer connections.
-* Sending private messages and user-approved file transfers.
+* Sending private messages and user-approved file transfers, temporarily assembling received files locally and using Chrome's download system to save and reveal completed files.
 * Providing the optional public Global Lobby, displaying its approximate online count and enabling public conversation.
 * Sending and receiving user-controlled watch invitations.
 * Maintaining local settings, block lists and temporary room/session state, including continuity across a page refresh.
@@ -43,19 +47,19 @@ Private messages and accepted file transfers are exchanged over encrypted WebRTC
 
 Private conversation history is kept temporarily in the browser tab's local session so that it can survive a refresh of the same video page. This is local session storage, not server storage or a permanent chat archive. Temporary file transfer presentation information may also be restored; the refresh snapshot does not contain the transferred file contents.
 
-Starting in Six7 2.0.20, accepted incoming files are assembled temporarily in extension-owned browser-local disk storage (the origin private file system). After the received bytes are verified, Six7 hands the file to Chrome's native download mechanism. Chrome uses its normal download preferences and may prompt the recipient for a save location. Six7 suggests a SIX7 subfolder of the browser's configured downloads directory. The completed file remains on the recipient's device.
+Accepted incoming files are assembled temporarily in extension-owned browser-local disk storage (the origin private file system). After the transfer's received chunks and total byte count are verified, Six7 hands the file to Chrome's native download mechanism. Six7 does not create a destination download for an incomplete peer transfer. Chrome uses its normal download preferences and may prompt the recipient for a save location. Six7 suggests a SIX7 subfolder of the browser's configured downloads directory. The completed file remains on the recipient's device.
 
 Six7 uses Chrome's downloads permission to initiate, monitor, cancel and reveal Six7's own file downloads, and the offscreen permission to perform the local file assembly and keep temporary file URLs available during saving. Six7 does not use these permissions to collect or analyze unrelated downloads or browsing history. The browser may retain its normal download records, including file names and local paths.
 
-The temporary assembly file is removed after saving, cancellation or failure. Six7 attempts to clear interrupted-session temporary files at browser startup or the next initialization of its file staging component. If the browser crashes or local cleanup fails, temporary data may remain until cleanup succeeds or relevant extension storage is cleared. This temporary local storage is not a server upload or a permanent Six7 file archive.
+Six7 is designed to remove its temporary assembly file after saving, cancellation or failure. Six7 attempts to clear interrupted-session temporary files at browser startup or the next initialization of its file staging component. If the browser crashes or local cleanup fails, temporary data may remain until cleanup succeeds or relevant extension storage is cleared. This temporary local storage is not a server upload or a permanent Six7 file archive.
 
-Recipients can independently save or copy messages and files they receive.
+Recipients can independently save or copy messages and files they receive. Clearing Six7 storage does not delete files already saved through Chrome.
 
 ## Global Lobby (public)
 
 The Global Lobby is optional. Six7 does not join the lobby or connect to its Nostr relays merely because a supported YouTube page is opened. The user chooses to enter the lobby.
 
-Unlike a private Six7 conversation, lobby messages are public. They are sent through independent Nostr relays as signed, publicly readable events. A message includes the sender's displayed handle, message text, timestamp and temporary Nostr public key. Six7 also publishes temporary presence and watch invitation availability information to provide an approximate online count and indicate invitation availability.
+Unlike a private Six7 conversation, lobby messages are public. They are sent through independent Nostr relays as signed, publicly readable events. A message includes the sender's displayed handle, message text, timestamp and temporary Nostr public key. The handle is therefore visible to other lobby participants and Nostr relay operators when a user posts a public message. Six7 also publishes temporary presence and watch invitation availability information to provide an approximate online count and indicate invitation availability.
 
 Six7 creates a temporary Nostr identity for the lobby session; no separate Nostr account is required.
 
@@ -76,9 +80,21 @@ Do not post confidential or sensitive information in the public lobby.
 
 A watch invitation shares a YouTube video link with a selected lobby participant. It does not automatically establish a private chat or join the recipient to a video.
 
-Receiving watch invitations is optional and controlled by the Watch invites toggle. Invitation contents, including the sender's handle and selected video URL, are encrypted for the intended recipient using Nostr NIP-44 encryption. The invitation is delivered through Nostr relays, which can see delivery-related metadata, such as public keys and timestamps, and may retain encrypted events.
+Receiving watch invitations is optional and controlled by the Watch invites toggle, which is off by default. Invitation contents, including the sender's handle and selected video URL, are encrypted for the intended recipient using Nostr NIP-44 encryption. The invitation is delivered through Nostr relays, which can see delivery-related metadata, such as public keys and timestamps, and may retain encrypted events.
 
 Invitations expire in the application after a short period. Expiration does not guarantee deletion from third-party relays. Recipients choose whether to open the shared video.
+
+## Browser permissions
+
+Six7 requests browser permissions for the functionality described above:
+
+* YouTube host access and scripting: detect supported watch pages, display the overlay, and integrate with the YouTube live chat or replay interface.
+* Tabs and webNavigation: identify supported YouTube pages, manage the active Six7 session, and recover connections when a page or tab changes.
+* Storage: retain local identity settings, preferences, block lists and temporary session state.
+* Downloads: initiate, monitor and cancel received Six7 file downloads and reveal completed files in the operating system's file manager.
+* Offscreen: assemble received files in extension-owned local storage and keep temporary file URLs available until Chrome finishes saving them.
+
+Six7 uses these permissions for its communication features, not to collect unrelated browser activity. It does not access the user's general file system to read unrelated files.
 
 ## Storage and retention
 
