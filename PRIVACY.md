@@ -15,7 +15,7 @@ Six7 may handle:
 * The current YouTube watch page or video identifier, used to group Six7 users into a temporary room.
 * The user's visible YouTube @handle and display name, used as the user's Six7 identity, and visible avatar, used for in-room display. Users review and confirm their detected identity before using Six7.
 * Local Six7 settings, block list, room state, session state, and connection state.
-* Private messages and file transfer data exchanged between consenting peers, including file names, sizes, types and transfer status.
+* Private messages and file transfer data exchanged between consenting peers, including file names, sizes, types, transfer status and the browser download identifier for completed Six7 downloads.
 * Temporary peer discovery, presence, rendezvous and signaling data used to help Six7 users connect.
 * When the user joins the optional Global Lobby, public messages, temporary Nostr public keys, signed events, timestamps, presence information and watch invitation availability.
 * When the user sends or receives a watch invitation, the sender's handle, selected YouTube video URL and information needed to address and deliver the invitation.
@@ -43,7 +43,13 @@ Private messages and accepted file transfers are exchanged over encrypted WebRTC
 
 Private conversation history is kept temporarily in the browser tab's local session so that it can survive a refresh of the same video page. This is local session storage, not server storage or a permanent chat archive. Temporary file transfer presentation information may also be restored; the refresh snapshot does not contain the transferred file contents.
 
-Files a user chooses to save remain on their device. Recipients can also independently save or copy messages and files they receive.
+Starting in Six7 2.0.20, accepted incoming files are assembled temporarily in extension-owned browser-local disk storage (the origin private file system). After the received bytes are verified, Six7 hands the file to Chrome's native download mechanism. Chrome uses its normal download preferences and may prompt the recipient for a save location. Six7 suggests a SIX7 subfolder of the browser's configured downloads directory. The completed file remains on the recipient's device.
+
+Six7 uses Chrome's downloads permission to initiate, monitor, cancel and reveal Six7's own file downloads, and the offscreen permission to perform the local file assembly and keep temporary file URLs available during saving. Six7 does not use these permissions to collect or analyze unrelated downloads or browsing history. The browser may retain its normal download records, including file names and local paths.
+
+The temporary assembly file is removed after saving, cancellation or failure. Six7 attempts to clear interrupted-session temporary files at browser startup or the next initialization of its file staging component. If the browser crashes or local cleanup fails, temporary data may remain until cleanup succeeds or relevant extension storage is cleared. This temporary local storage is not a server upload or a permanent Six7 file archive.
+
+Recipients can independently save or copy messages and files they receive.
 
 ## Global Lobby (public)
 
@@ -53,7 +59,7 @@ Unlike a private Six7 conversation, lobby messages are public. They are sent thr
 
 Six7 creates a temporary Nostr identity for the lobby session; no separate Nostr account is required.
 
-The relays used in Six7 2.0.18 are:
+The relays used in Six7 2.0.21 are:
 
 * relay.damus.io
 * nostr.mom
@@ -78,7 +84,7 @@ Invitations expire in the application after a short period. Expiration does not 
 
 Six7 uses Chrome extension storage and browser-local storage for identity preferences, settings, block lists and the state needed to operate.
 
-Persistent preferences may remain until the relevant local data is cleared. Private conversation and relationship data used for refresh recovery is temporary and scoped to the browser tab's session. Browser session retention or recovery behavior may vary.
+Persistent preferences may remain until the relevant local data is cleared. Private conversation and relationship data used for refresh recovery is temporary and scoped to the browser tab's session. Browser session retention or recovery behavior may vary. Received files use the temporary extension-local storage described above while they are being assembled and saved. Chrome's own download history is managed by the browser.
 
 Six7 does not maintain a server-side database of private messages, shared files or private chat history. Temporary discovery and signaling information is used to provide presence, rendezvous and connection setup. Public lobby events and encrypted watch invitation events may be retained by independent Nostr relays as described above.
 
@@ -107,7 +113,7 @@ Six7 may disclose data if required by law or if necessary to protect against abu
 
 Users can leave the public lobby, disable incoming watch invitations, close the supported YouTube page, disable Six7 or uninstall Six7 to stop the respective activities.
 
-Users can reset their Six7 identity and clear relevant Chrome extension storage or YouTube site data to remove locally retained Six7 information. Closing the tab normally ends its temporary session. Resetting or uninstalling Six7 does not necessarily remove browser-restored session data, independently saved files or copies held by other participants or third-party relays.
+Users can reset their Six7 identity and clear relevant Chrome extension storage or YouTube site data to remove locally retained Six7 information. Closing the tab normally ends its temporary session. Resetting or uninstalling Six7 does not necessarily remove browser-restored session data, independently saved files, browser download history or copies held by other participants or third-party relays. Users can manage saved downloads and Chrome download history using the browser and their operating system.
 
 Because Six7 does not maintain a server-side private chat or file archive, there is no such Six7 archive to delete. Six7 cannot delete public messages or invitation events retained by independent Nostr relays, or messages and files retained by other users.
 
