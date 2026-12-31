@@ -1,16 +1,14 @@
-<img width="1983" height="793" alt="astro" src="https://github.com/user-attachments/assets/b92ea62c-8230-4c5b-9ddc-daae8bab5126" />
+![SIX7 for YouTube — Public discovery. Private connections.](./assets/six7-banner.png)
 
 # SIX7
 
-**Public discovery. Private conversations.**
+**Public discovery. Private connections.**
 
 SIX7 is a free, independently developed Chrome extension that brings private peer-to-peer messaging, file sharing and an optional Global Lobby to supported YouTube watch pages.
 
 Watch a stream or replay, discover other SIX7 users on the same video, and communicate without posting personal contact information in public chat. No separate SIX7 account is required.
 
 [Install SIX7 on the Chrome Web Store](https://chromewebstore.google.com/detail/dfeipmbhcoooojdgneapdmccillapgmd)
-
-<img width="1586" height="992" alt="v2" src="https://github.com/user-attachments/assets/bae49672-86bb-4781-aaa9-51426109a639" />
 
 ## What SIX7 does
 
